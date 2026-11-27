@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>מעקב אנגיואדמה · אבא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f7;--card:#fff;--line:#d9dcec;--line-2:#e3e5f1;--ink:#1a1d3a;--muted:#4c5170;
+--pri:#3a3fb8;--pri-d:#25297a;--pri-soft:#e6e8fb;--chip:#e9ebf7;--sunk:#f4f5fb;
+--att:#c2410c;--att-bg:#ffe9dc;--att-ink:#7a2a06;--ok-bg:#dcf3e4;--ok-ink:#14532d;--warn-bg:#fff1c9;--warn-line:#d9a400;--warn-ink:#3a2a00;
+--font:'Heebo',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:6px}
+.root{container-type:inline-size}
+.pg{max-width:1200px;margin:0 auto;padding:28px 24px 56px;display:flex;flex-direction:column;gap:26px;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.h2{font-size:24px;font-weight:800;line-height:1.3}
+.h3{font-size:20px;font-weight:800}
+.lede{font-size:15px;color:var(--muted);line-height:1.5}
+.sec{display:flex;flex-direction:column;gap:20px}
+.sechead{display:flex;flex-direction:column;gap:4px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;background:var(--chip);line-height:1.4}
+.chip.att{background:var(--att-bg);color:var(--att-ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.pri{background:var(--pri-soft);color:var(--pri-d)}
+.chip.dark{background:var(--att-ink);color:#fff}
+.tag{display:inline-block;background:var(--chip);border-radius:8px;padding:4px 10px;font-size:15px}
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:16px;padding:16px 18px;color:var(--warn-ink);font-weight:500;line-height:1.55}
+.banner.info{background:var(--pri-soft);border-color:var(--pri);color:var(--ink)}
+.empty{border:2px dashed #b9bedb;border-radius:20px;padding:22px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:16px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.btn[disabled]{opacity:.6;cursor:default}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;font-size:15px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--pri);color:#fff;font-weight:700}
+.field{min-height:52px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:17px}
+
+/* header + tabs */
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.head h1{font-size:32px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.head-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
+.tab{flex:1 1 150px;min-height:56px;padding:0 18px;border:0;border-radius:12px;background:#f1f2fa;font-size:17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--pri);color:#fff}
+.tab .n{font-size:14px;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--ink)}
+.tab[aria-pressed="true"] .n{background:#fff;color:var(--pri-d)}
+.tab .n.alert{background:var(--att);color:#fff}
+
+/* overview */
+.top{display:flex;flex-wrap:wrap;gap:20px}
+.hero{flex:1 1 340px;min-width:0;background:var(--pri-d);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.hero .big{font-size:76px;font-weight:800;line-height:1}
+.hero .big.t{font-size:64px}
+.hero .lab{font-size:17px;font-weight:500}
+.hero .sub{font-size:17px;line-height:1.5}
+.hero .chip{align-self:flex-start;background:#ffd9c4;color:var(--att-ink);margin-top:6px}
+.kpis{flex:2 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.kpi .k{font-size:15px;color:var(--muted)}
+.kpi .v{font-size:52px;font-weight:800;line-height:1.1;color:var(--pri)}
+.kpi .v small{font-size:20px;font-weight:500;color:var(--muted)}
+.kpi .s{font-size:15px;color:var(--muted)}
+.kpi.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.kpi.warn .k{color:var(--warn-ink);font-weight:700}
+.kpi.warn .v{font-size:19px;line-height:1.4;color:var(--warn-ink);font-weight:700}
+.kpi.warn .s{color:var(--warn-ink);line-height:1.5}
+.tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--att);flex:none;display:inline-block}
+.dot.er{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--att)}
+.tl-wide{overflow-x:auto;padding-bottom:4px}
+.tl{position:relative;height:170px;min-width:640px;margin:0 14px}
+.tl-line{position:absolute;inset-inline:0;top:84px;height:6px;border-radius:3px;background:var(--line)}
+.tl-m{position:absolute;top:100px;font-size:14px;color:var(--muted);border-inline-start:1px solid #b9bedb;padding-inline-start:6px;height:24px}
+.tl-pt{position:absolute;top:0;height:170px;width:0}
+.tl-pt .d{position:absolute;top:79px;transform:translateX(50%)}
+.tl-pt .l{position:absolute;transform:translateX(50%);white-space:nowrap;font-size:14px;font-weight:700;line-height:1.3}
+[dir="ltr"] .tl-pt .d,[dir="ltr"] .tl-pt .l{transform:translateX(-50%)}
+.tl-narrow{display:none;flex-direction:column}
+.tl-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line-2)}
+.tl-row .dot{margin:0 4px}
+.tl-row b{font-size:18px;font-weight:800}
+.tl-row .chip{margin-inline-start:auto;font-size:13px;padding:3px 10px}
+
+/* attacks */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;border-inline-start:8px solid var(--att)}
+.acard.mild{border-inline-start-color:#7fa88c}
+.acard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.acard .d{font-size:22px;font-weight:800}
+.acard .tm{font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acard .txt{font-size:15px;line-height:1.55}
+.acard .txt b{font-weight:700}
+details{min-width:0}
+details>summary{cursor:pointer;font-weight:700;color:var(--pri);padding:6px 0;min-height:36px}
+.rel{display:flex;flex-direction:column;margin-top:6px}
+.rel div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 10px;padding:6px 0;border-top:1px solid var(--line-2);font-size:15px}
+.rel .t{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* daily */
+.dstats{display:flex;flex-wrap:wrap;gap:16px}
+.dstats .card{padding:22px;border-radius:20px;display:flex;flex-direction:column;gap:4px}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.sq{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700;border:2px dashed #8a90b8;color:var(--muted);background:transparent}
+.sq.on{background:var(--pri);border:2px solid var(--pri);color:#fff}
+.sq.att{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--att)}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.dcard.none{background:transparent;border:2px dashed #b9bedb}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.dhead h3{font-size:22px;font-weight:800}
+.dtitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.checks .lab{font-size:14px;color:var(--muted);font-weight:700}
+.chk{border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;border:1px dashed #8a90b8;color:var(--muted)}
+.chk.on{background:var(--pri-soft);color:var(--pri-d);border:1px solid var(--pri)}
+.grp{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line-2)}
+.grp .tm{flex:none;width:58px;font-size:18px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.grp .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.cg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cg .cn{font-size:14px;font-weight:700;color:var(--muted);min-width:62px}
+.said{background:var(--sunk);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.said .lab{font-size:14px;font-weight:700;color:var(--muted)}
+.said p{white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;line-height:1.5}
+
+/* meds + file */
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.mcard.stopped{background:transparent;border:2px dashed #b9bedb}
+.mcard .nm{font-size:19px;font-weight:800;line-height:1.3}
+.mcard .cl{font-size:14px;color:var(--muted)}
+.mcard .ln{font-size:16px;line-height:1.5}
+.note{white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;font-size:15px;line-height:1.6;color:var(--muted)}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.fcard.allergy{background:var(--att-bg);border-color:var(--att)}
+.fcard.allergy .note{color:#5c1f04}
+.fhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.fcard .note{color:var(--ink)}
+.clamp{max-height:9em;overflow:hidden;position:relative}
+.clamp::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3em;background:linear-gradient(to bottom,transparent,#fff)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{font-size:13px;color:var(--muted);background:var(--sunk);white-space:nowrap}
+tr.flag td{background:var(--warn-bg);color:var(--warn-ink)}
+
+/* reports */
+.rep{display:flex;flex-direction:column;gap:12px}
+.rep.urgent{border:2px solid var(--att);background:var(--att-bg)}
+.rep .body{white-space:pre-wrap;unicode-bidi:plaintext;text-align:start;line-height:1.65;max-width:75ch}
+.sus{background:var(--sunk);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.sus b{font-size:17px}
+
+/* login + states */
+.center{min-height:70vh;display:grid;place-items:center}
+.lg{width:min(100%,420px);display:flex;flex-direction:column;gap:14px}
+.lg h1{font-size:24px;font-weight:800}
+.lg form{display:flex;flex-direction:column;gap:10px}
+.lg label{font-weight:700;font-size:15px}
+.err{color:var(--att-ink);font-weight:700}
+.foot{font-size:14px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+.toast{position:fixed;inset-inline:0;bottom:16px;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;z-index:60}
+main.loading{opacity:.55;pointer-events:none}
+
+@container (max-width:640px){
+.pg{padding:16px 14px 40px;gap:18px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.head h1{font-size:25px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent;border:0;padding:0}
+.tab{flex-direction:column;min-height:66px;padding:8px 6px;gap:4px;font-size:15px;line-height:1.2;white-space:normal;text-align:center;border:1px solid var(--line);border-radius:14px}
+.card{padding:18px;border-radius:20px}
+.h2{font-size:21px}
+.hero{padding:22px}.hero .big{font-size:56px}.hero .big.t{font-size:48px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{padding:16px}.kpi .v{font-size:38px}
+.tl-wide{display:none}.tl-narrow{display:flex}
+.dcard{padding:18px}
+.grp .tm{width:48px}
+.dstats .card{flex:1 1 140px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="root"><div id="app"><noscript><p style="padding:24px">JavaScript is required. / נדרש JavaScript. / Требуется JavaScript.</p></noscript></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+"use strict";
+/* ===== Configuration ===== */
+const API_BASE = "https://yfcywjaeamqblcldlkow.supabase.co/functions/v1/tracker";
+const BASE = String(API_BASE).replace(/\/+$/, "");
+const QS = new URLSearchParams(location.search);
+const DEMO = QS.get("demo") === "1";
+const LS = { key: "aba.dash.key", lang: "aba.dash.lang", tab: "aba.dash.tab" };
+const DAYS_FETCH = 90;
+const STALE_HOURS = 36;
+const DAY = 86400000, HOUR = 3600000;
+const TABS = ["overview", "attacks", "daily", "meds", "file", "reports"];
+const CAT_ORDER = ["medication", "food", "drink", "activity", "feeling"];
+
+/* ===== Text ===== */
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b === 1) return one;
+  if (b >= 2 && b <= 4) return few;
+  return many;
+}
+const I18N = {
+  he: {
+    pageTitle: "מעקב אנגיואדמה · אבא", title: "מעקב אנגיואדמה · אבא", sub: "התמונה של מה שקורה, במבט אחד.",
+    updated: "עודכן", analyze: "הרצת ניתוח עכשיו", sending: "שולח…", refresh: "רענון", logout: "יציאה", loading: "טוען נתונים…",
+    demo: "נתוני הדגמה", demoNote: "אלה נתוני הדגמה שנוצרו בדפדפן, לא נתונים אמיתיים.",
+    analyzeStarted: "הניתוח התחיל. התוצאה תופיע בכרטיסיית הדוחות בעוד דקה או שתיים.", analyzeDemo: "במצב הדגמה הניתוח לא רץ באמת.",
+    analyzeErr: "לא הצלחנו להפעיל את הניתוח. נסו שוב.",
+    loginTitle: "כניסה ללוח המעקב", loginLabel: "סיסמה", loginBtn: "כניסה", loginHint: "הסיסמה נשמרת בדפדפן הזה בלבד, עד ליציאה.",
+    loginWrong: "הסיסמה שגויה. נסו שוב.", loginBad: "הסיסמה יכולה להכיל רק אותיות לטיניות, ספרות וסימנים.", loginEmpty: "הזינו סיסמה.", demoLink: "צפייה בהדגמה",
+    errNet: "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.", errServer: "השרת עדיין לא מוכן.", errHttp: s => "השרת החזיר שגיאה (" + s + ").", errBad: "התקבלה תשובה שאי אפשר להציג.",
+    retry: "נסו שוב", staleData: "מוצגים הנתונים האחרונים שנטענו.",
+    tabs: { overview: "סקירה", attacks: "התקפים", daily: "דוחות יומיים", meds: "תרופות", file: "תיק רפואי", reports: "דוחות וניתוח" }, tabsLabel: "כרטיסיות",
+    lastAttack: "ההתקף האחרון", today: "היום", daysSince: n => (n === 1 ? "יום מאז ההתקף האחרון" : "ימים מאז ההתקף האחרון"), noAttacks: "לא נרשמו התקפים", noAttacksSub: "כשאבא ידווח על התקף, הוא יופיע כאן.",
+    attacksN: n => (n === 1 ? "התקף אחד ב-90 הימים האחרונים" : n + " התקפים ב-90 הימים האחרונים"),
+    kAttacks: "התקפים שתועדו", kSince: d => "מאז " + d, kEr: "פנייה למיון", kOf: n => "מתוך " + n, kBreath: n => (n ? "בקשיי נשימה: " + n : "בלי קשיי נשימה"),
+    kEntries: "רשומות ביומן", kMsgs: n => n + " הודעות של אבא בתקופה", kNoteT: "שימו לב", kLow: "עדיין מעט נתונים ביומן", kLowSub: "ככל שאבא ידווח יותר, הניתוח יהיה מדויק יותר.",
+    kStale: "אבא לא דיווח זמן רב", kStaleSub: h => "הדיווח האחרון היה לפני " + h + " שעות.", kNever: "עדיין אין דיווחים", kNeverSub: "ממתינים להודעה הראשונה של אבא.",
+    kOkT: "הדיווח האחרון", kOkSub: "האחרון מאבא:",
+    tlTitle: "ציר זמן ההתקפים", lgAttack: "התקף", lgEr: "התקף עם מיון",
+    attTitle: "כל ההתקפים, מהאחרון לראשון", attEmpty: "לא נרשמו התקפים.", er: "פנה למיון", noEr: "ללא מיון", breath: "קשיי נשימה", urt: "פריחה", itch: "גרד", sev: n => "חומרה " + n + " מתוך 5",
+    treat: "טיפול", notes: "הערות", before: n => "מה נרשם ב-48 השעות שלפני (" + n + ")", beforeNone: "לא נרשם דבר ב-48 השעות שלפני.", atAttack: "בזמן ההתקף", relMin: n => n + " דק׳ לפני", relH: n => n + " שע׳ לפני",
+    dTitle: "דוחות יומיים: על מה אבא מדווח כל יום", dLede: "אפשר לראות בכל יום אם אבא דיווח, ומה בדיוק.", dWith: "ימים עם דיווח", dOf: n => "מתוך " + n, dLast: "הדיווח האחרון",
+    dStrip: "סרגל ימים (ימים ישנים מימין)", dYes: "יש דיווח", dNo: "אין דיווח", dAtt: "יום עם התקף", dReported: "דווח", dNoRep: "אין דיווח", dNoneTxt: "אבא לא שלח דיווח ביום הזה.",
+    dWhat: "מה דווח:", dSaid: "מה אבא אמר (תקציר ההודעות)", dAttAt: t => "התקף ב-" + t, dUnknownTime: "שעה לא ידועה", dMore: n => "הצגת " + n + " ימים נוספים", yesterday: "אתמול", weekday: ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"], dayPre: "יום ",
+    cat: { medication: "תרופות", food: "אוכל", drink: "שתייה", activity: "פעילות", feeling: "תחושה" },
+    mTitle: "כל התרופות של אבא", mLede: "מה הוא לוקח, מתי, ולמה. הרשימה נאספה ממכבי Online ומסיכומי בית החולים.", mWarn: "הרשימה עדיין לא אומתה לגמרי מול אבא ומול הרופא. אין לשנות או להפסיק תרופה בלי רופא.",
+    mActive: n => n + " תרופות ברשימה", mStopped: n => n + " לא נלקחות או הופסקו", mActiveT: "התרופות ברשימה", mStoppedT: "לא נוטל או הופסקה", mDose: "מינון", mWhen: "מתי", mFrom: d => "מ-" + d, mUntil: d => "הופסקה ב-" + d, mDetails: "פרטים", mEmpty: "עדיין לא נרשמו תרופות.",
+    fTitle: "תיק רפואי", fLede: "אלרגיות, מחלות רקע, אשפוזים ובדיקות, כפי שנאספו מהמסמכים.", fAllergy: "רגישות ידועה", fEmpty: "עדיין אין רשומות בתיק הרפואי.", fMore: "הצגת הטקסט המלא", fLess: "הצגה מקוצרת",
+    kinds: { allergy: "אלרגיה", diagnosis: "אבחנה ורקע", doctor_note: "סיכום רופא", procedure: "ניתוח או הליך", other: "אחר" },
+    fLabs: n => "בדיקות מעבדה (" + n + ")", cDate: "תאריך", cTest: "בדיקה", cValue: "תוצאה", cRef: "טווח תקין", cFlag: "סימון", flag: { low: "נמוך", high: "גבוה", normal: "תקין" }, fAllLabs: "הצגת כל הבדיקות",
+    rTitle: "דוחות וניתוח", rLede: "ניתוחים אוטומטיים של הדיווחים. אלה השערות לשיחה עם רופא, לא אבחנה.", rEmpty: "עדיין אין דוחות. דוח שבועי נוצר אוטומטית, ואפשר להריץ ניתוח ידנית מראש הדף.",
+    urgent: "דחוף", rSus: "גורמים חשודים", rBefore: "לפני התקפים", rControl: "בימים רגילים", rConf: "ודאות", conf: { low: "נמוכה", medium: "בינונית", high: "גבוהה" },
+    rKind: { weekly_report: "דוח שבועי", episode_analysis: "ניתוח התקף", manual_report: "דוח לפי בקשה", pattern_alert: "התראת דפוס", data_gap: "פער בנתונים" },
+    loc: { tongue: "לשון", lips: "שפתיים", throat: "גרון", face: "פנים", eyes: "עיניים", hands: "ידיים", feet: "כפות רגליים", genitals: "איברי מין", abdomen: "בטן", other: "אחר" },
+    footer: "הדף מיועד למעקב משפחתי ואינו תחליף לייעוץ רפואי. בקשיי נשימה או נפיחות בגרון יש לפנות מיד לעזרה דחופה (מד״א, 101)."
+  },
+  ru: {
+    pageTitle: "Ангиоотёк · наблюдение за папой", title: "Ангиоотёк · наблюдение за папой", sub: "Что происходит — одним взглядом.",
+    updated: "Обновлено", analyze: "Запустить анализ", sending: "Отправка…", refresh: "Обновить", logout: "Выйти", loading: "Загрузка данных…",
+    demo: "Демо-данные", demoNote: "Это демонстрационные данные, созданные в браузере, а не настоящие записи.",
+    analyzeStarted: "Анализ запущен. Результат появится во вкладке «Отчёты» через 1–2 минуты.", analyzeDemo: "В демо-режиме анализ на самом деле не запускается.",
+    analyzeErr: "Не удалось запустить анализ. Попробуйте ещё раз.",
+    loginTitle: "Вход в панель наблюдения", loginLabel: "Пароль", loginBtn: "Войти", loginHint: "Пароль хранится только в этом браузере, до выхода.",
+    loginWrong: "Неверный пароль. Попробуйте ещё раз.", loginBad: "Пароль может содержать только латинские буквы, цифры и знаки.", loginEmpty: "Введите пароль.", demoLink: "Посмотреть демо",
+    errNet: "Нет связи с сервером. Проверьте интернет и попробуйте снова.", errServer: "Сервер пока не готов.", errHttp: s => "Сервер вернул ошибку (" + s + ").", errBad: "Пришёл ответ, который не удаётся показать.",
+    retry: "Повторить", staleData: "Показаны последние загруженные данные.",
+    tabs: { overview: "Обзор", attacks: "Приступы", daily: "Дневник по дням", meds: "Лекарства", file: "Мед. карта", reports: "Отчёты" }, tabsLabel: "Вкладки",
+    lastAttack: "Последний приступ", today: "Сегодня", daysSince: n => plural(n, "день", "дня", "дней") + " с последнего приступа", noAttacks: "Приступов не зафиксировано", noAttacksSub: "Когда папа сообщит о приступе, он появится здесь.",
+    attacksN: n => n + " " + plural(n, "приступ", "приступа", "приступов") + " за последние 90 дней",
+    kAttacks: "Приступов записано", kSince: d => "с " + d, kEr: "Обращение в приёмный покой", kOf: n => "из " + n, kBreath: n => (n ? "с затруднённым дыханием: " + n : "без затруднённого дыхания"),
+    kEntries: "Записей в дневнике", kMsgs: n => n + " сообщений папы за период", kNoteT: "Обратите внимание", kLow: "В дневнике пока мало данных", kLowSub: "Чем больше папа сообщает, тем точнее анализ.",
+    kStale: "Папа давно не писал", kStaleSub: h => "Последнее сообщение было " + h + " ч назад.", kNever: "Сообщений пока нет", kNeverSub: "Ждём первое сообщение папы.",
+    kOkT: "Последнее сообщение", kOkSub: "Последнее от папы:",
+    tlTitle: "Хронология приступов", lgAttack: "приступ", lgEr: "приступ с обращением в больницу",
+    attTitle: "Все приступы, от последнего к первому", attEmpty: "Приступов не зафиксировано.", er: "Был в приёмном покое", noEr: "Без обращения в больницу", breath: "Затруднённое дыхание", urt: "Крапивница", itch: "Зуд", sev: n => "Тяжесть " + n + " из 5",
+    treat: "Лечение", notes: "Заметки", before: n => "Что записано за 48 часов до (" + n + ")", beforeNone: "За 48 часов до ничего не записано.", atAttack: "во время приступа", relMin: n => "за " + n + " мин", relH: n => "за " + n + " ч",
+    dTitle: "Дневник по дням: о чём папа сообщает", dLede: "По каждому дню видно, писал ли папа и что именно.", dWith: "Дней с записями", dOf: n => "из " + n, dLast: "Последнее сообщение",
+    dStrip: "Календарь (старые дни справа налево)", dYes: "есть записи", dNo: "нет записей", dAtt: "день с приступом", dReported: "есть записи", dNoRep: "нет записей", dNoneTxt: "В этот день папа ничего не прислал.",
+    dWhat: "Что записано:", dSaid: "Что сказал папа (краткое изложение)", dAttAt: t => "приступ в " + t, dUnknownTime: "время неизвестно", dMore: n => "Показать ещё " + n + " дн.", yesterday: "Вчера", weekday: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], dayPre: "",
+    cat: { medication: "Лекарства", food: "Еда", drink: "Напитки", activity: "Активность", feeling: "Самочувствие" },
+    mTitle: "Все лекарства папы", mLede: "Что принимает, когда и зачем. Список собран из Maccabi Online и выписок больницы.", mWarn: "Список ещё не полностью проверен с папой и врачом. Не меняйте и не отменяйте лекарства без врача.",
+    mActive: n => n + " лекарств в списке", mStopped: n => n + " не принимает или отменено", mActiveT: "Лекарства в списке", mStoppedT: "Не принимает или отменено", mDose: "Доза", mWhen: "Когда", mFrom: d => "с " + d, mUntil: d => "отменено " + d, mDetails: "Подробности", mEmpty: "Лекарства пока не записаны.",
+    fTitle: "Медицинская карта", fLede: "Аллергии, фоновые болезни, госпитализации и анализы по собранным документам.", fAllergy: "Известная аллергия", fEmpty: "В медицинской карте пока нет записей.", fMore: "Показать полностью", fLess: "Свернуть",
+    kinds: { allergy: "Аллергия", diagnosis: "Диагноз и фон", doctor_note: "Заключение врача", procedure: "Операция или процедура", other: "Другое" },
+    fLabs: n => "Анализы (" + n + ")", cDate: "Дата", cTest: "Анализ", cValue: "Результат", cRef: "Норма", cFlag: "Отметка", flag: { low: "ниже нормы", high: "выше нормы", normal: "норма" }, fAllLabs: "Показать все анализы",
+    rTitle: "Отчёты и анализ", rLede: "Автоматический анализ сообщений. Это гипотезы для разговора с врачом, а не диагноз.", rEmpty: "Отчётов пока нет. Недельный отчёт создаётся автоматически, а анализ можно запустить вручную вверху страницы.",
+    urgent: "Срочно", rSus: "Подозреваемые триггеры", rBefore: "Перед приступами", rControl: "В обычные дни", rConf: "Уверенность", conf: { low: "низкая", medium: "средняя", high: "высокая" },
+    rKind: { weekly_report: "Недельный отчёт", episode_analysis: "Разбор приступа", manual_report: "Отчёт по запросу", pattern_alert: "Замечена закономерность", data_gap: "Пробел в данных" },
+    loc: { tongue: "язык", lips: "губы", throat: "горло", face: "лицо", eyes: "глаза", hands: "руки", feet: "стопы", genitals: "половые органы", abdomen: "живот", other: "другое" },
+    footer: "Страница предназначена для семейного наблюдения и не заменяет консультацию врача. При затруднённом дыхании или отёке горла немедленно обращайтесь за неотложной помощью (МАДА, 101)."
+  }
+};
+
+/* ===== State ===== */
+const state = { lang: "he", tab: "overview", key: "", view: "login", data: null, loading: false, error: null, loginError: "", demo: DEMO };
+const ui = { dailyDays: 14, labsAll: false, expanded: new Set(), analyze: { status: "idle" }, refocus: "" };
+let M = null;
+
+function T() { return I18N[state.lang] || I18N.he; }
+function t(k, ...a) { const v = T()[k]; return typeof v === "function" ? v(...a) : (v == null ? k : v); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* storage unavailable */ } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (_) { /* storage unavailable */ } }
+
+/* ===== Helpers ===== */
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" };
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"'`]/g, c => ESC[c]); }
+function str(v) { return (v == null ? "" : String(v)).trim(); }
+function num(v) { const n = Number(v); return v == null || v === "" || !Number.isFinite(n) ? null : n; }
+function arr(v) { return Array.isArray(v) ? v : []; }
+function safeId(v) { return String(v == null ? "" : v).replace(/[^A-Za-z0-9_-]/g, ""); }
+function tz() { return (state.data && str(state.data.timezone)) || "Asia/Jerusalem"; }
+const fmtCache = {};
+function dtf(key, opts) {
+  const k = key + "|" + tz();
+  if (!fmtCache[k]) { try { fmtCache[k] = new Intl.DateTimeFormat(key.split("|")[0], Object.assign({ timeZone: tz() }, opts)); } catch (_) { fmtCache[k] = new Intl.DateTimeFormat(key.split("|")[0], opts); } }
+  return fmtCache[k];
+}
+function toDate(s) { const d = new Date(str(s)); return Number.isNaN(d.getTime()) ? null : d; }
+function fmtDay(s) { const d = toDate(s); return d ? dtf("en-GB|d", { day: "2-digit", month: "2-digit", year: "numeric" }).format(d).replace(/\//g, ".") : "—"; }
+function fmtTime(s) { const d = toDate(s); return d ? dtf("en-GB|t", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d) : ""; }
+function localDate(s) { const d = toDate(s); return d ? dtf("en-CA|ld", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d) : ""; }
+function ymdToDot(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(s)); return m ? m[3] + "." + m[2] + "." + m[1] : str(s); }
+function ymdMs(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
+function msToYmd(ms) { return new Date(ms).toISOString().slice(0, 10); }
+function pick(obj, base) { // bilingual field with fallback to the other language
+  const he = str(obj && obj[base + "_he"]), ru = str(obj && obj[base + "_ru"]);
+  return state.lang === "ru" ? (ru || he) : (he || ru);
+}
+function ago(ms) {
+  const h = Math.floor(ms / HOUR);
+  return h;
+}
+
+/* ===== Model ===== */
+function categoryGroup(c) { return c === "medication" || c === "supplement" ? "medication" : c === "food" ? "food" : c === "drink" ? "drink" : c === "activity" ? "activity" : "feeling"; }
+function setData(raw) {
+  const d = Object.assign({}, raw);
+  for (const k of ["episodes", "entries", "messages", "findings", "baseline_medications", "lab_results", "medical_notes"]) d[k] = arr(raw[k]).filter(x => x && typeof x === "object");
+  d.stats = raw.stats && typeof raw.stats === "object" ? raw.stats : {};
+  d.episodes.sort((a, b) => (toDate(b.started_at) || 0) - (toDate(a.started_at) || 0));
+  d.findings = d.findings.map(f => { let s = f.suspects; if (typeof s === "string") { try { s = JSON.parse(s); } catch (_) { s = []; } } return Object.assign({}, f, { suspects: arr(s).filter(x => x && typeof x === "object") }); });
+  state.data = d;
+  const byDate = new Map();
+  const get = k => { let o = byDate.get(k); if (!o) { o = { entries: [], messages: [] }; byDate.set(k, o); } return o; };
+  for (const e of d.entries) { const k = str(e.local_date).slice(0, 10) || localDate(e.occurred_at); if (k) get(k).entries.push(e); }
+  for (const m of d.messages) { if (m.role !== "father") continue; const k = str(m.local_date).slice(0, 10) || localDate(m.received_at); if (k) get(k).messages.push(m); }
+  const epDates = new Map();
+  for (const ep of d.episodes) { const k = localDate(ep.started_at); if (!k) continue; if (!epDates.has(k)) epDates.set(k, []); epDates.get(k).push(ep); }
+  M = { byDate, epDates };
+}
+
+/* ===== Chrome ===== */
+function langToggle() {
+  const b = (c, label, name) => '<button type="button" data-action="lang" data-lang="' + c + '" aria-pressed="' + (state.lang === c) + '" aria-label="' + name + '" lang="' + c + '">' + label + "</button>";
+  return '<div class="seg" role="group" aria-label="שפה / Язык">' + b("he", "עברית", "עברית") + b("ru", "Русский", "Русский") + "</div>";
+}
+function renderLogin() {
+  return '<div class="pg"><div class="center"><div class="card lg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="muted">' + esc(t("title")) + "</span>" + langToggle() + "</div>" +
+    "<h1>" + esc(t("loginTitle")) + "</h1>" +
+    '<form id="login-form" novalidate><label for="login-key">' + esc(t("loginLabel")) + "</label>" +
+    '<input class="field" id="login-key" type="password" autocomplete="current-password" dir="ltr" required' + (state.loginError ? ' aria-invalid="true" aria-describedby="login-err"' : "") + ">" +
+    (state.loginError ? '<p class="err" id="login-err" role="alert">' + esc(t(state.loginError)) + "</p>" : "") +
+    '<button class="btn pri" type="submit">' + esc(t("loginBtn")) + "</button></form>" +
+    '<p class="lede">' + esc(t("loginHint")) + '</p><p><a href="?demo=1">' + esc(t("demoLink")) + "</a></p></div></div></div>";
+}
+function errText() {
+  const e = state.error;
+  if (!e) return "";
+  if (e.kind === "server") return t("errServer") + (e.message ? " " + e.message : "");
+  if (e.kind === "http") return t("errHttp", e.status) + (e.message ? " " + e.message : "");
+  if (e.kind === "bad") return t("errBad");
+  return t("errNet");
+}
+function renderHead() {
+  const a = ui.analyze;
+  const gen = state.data ? toDate(state.data.generated_at) : null;
+  return '<header class="head"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h1>' + esc(t("title")) + "</h1>" +
+    '<p class="lede" style="font-size:16px">' + esc(t("sub")) + (gen ? " " + esc(t("updated")) + ": " + '<span dir="ltr" class="num">' + esc(fmtDay(state.data.generated_at) + ", " + fmtTime(state.data.generated_at)) + "</span>" : "") +
+    (state.demo ? ' <span class="chip warn">' + esc(t("demo")) + "</span>" : "") + "</p></div>" +
+    '<div class="head-ctl">' + langToggle() +
+    '<button type="button" class="btn sm" data-action="refresh"' + (state.loading ? " disabled" : "") + ">" + esc(state.loading ? t("loading") : t("refresh")) + "</button>" +
+    (state.demo ? "" : '<button type="button" class="btn sm" data-action="logout">' + esc(t("logout")) + "</button>") +
+    '<button type="button" class="btn pri" data-action="analyze"' + (a.status === "sending" ? " disabled" : "") + ">" + esc(a.status === "sending" ? t("sending") : t("analyze")) + "</button></div></header>";
+}
+function renderTabs(d) {
+  const counts = { overview: "", attacks: String(d.episodes.length), daily: "", meds: String(d.baseline_medications.filter(m => !str(m.stopped_on)).length), file: "", reports: String(d.findings.length) };
+  const reported = dailyList(d).filter(x => x.has).length;
+  counts.daily = reported + "/14";
+  const hasUrgent = d.findings.some(f => f.urgent);
+  return '<nav class="tabs" aria-label="' + esc(t("tabsLabel")) + '">' + TABS.map(k =>
+    '<button type="button" class="tab" data-action="tab" data-tab="' + k + '" aria-pressed="' + (state.tab === k) + '">' + esc(T().tabs[k]) +
+    '<span class="n' + (k === "reports" && hasUrgent ? " alert" : "") + '">' + esc(counts[k] || "•") + "</span></button>").join("") + "</nav>";
+}
+
+/* ===== Overview ===== */
+function daysSinceLast(d) {
+  const ep = d.episodes[0];
+  if (!ep) return null;
+  const ld = localDate(ep.started_at), today = str(d.today).slice(0, 10) || localDate(new Date().toISOString());
+  const n = Math.round((ymdMs(today) - ymdMs(ld)) / DAY);
+  return { n: Math.max(0, n), ep };
+}
+function epChips(ep) {
+  const locs = arr(ep.locations).map(l => T().loc[l] || str(l));
+  return locs;
+}
+function renderOverview(d) {
+  const last = daysSinceLast(d);
+  let hero;
+  if (last) {
+    const ep = last.ep, locs = epChips(ep).join(", ");
+    const recent = d.episodes.filter(e => (Date.now() - (toDate(e.started_at) || 0)) < 90 * DAY).length;
+    hero = '<div class="hero"><span class="lab">' + esc(t("lastAttack")) + "</span>" +
+      (last.n === 0 ? '<span class="big t">' + esc(t("today")) + "</span>" : '<span class="big num">' + last.n + '</span><span class="lab">' + esc(t("daysSince", last.n)) + "</span>") +
+      '<span class="sub"><span dir="ltr" class="num">' + esc(fmtDay(ep.started_at) + ", " + fmtTime(ep.started_at)) + "</span>" + (locs ? " · " + esc(locs) : "") + (ep.went_to_er ? " · " + esc(t("er")) : "") + "</span>" +
+      (recent > 1 ? '<span class="chip">' + esc(t("attacksN", recent)) + "</span>" : "") + "</div>";
+  } else hero = '<div class="hero"><span class="big t" style="font-size:36px">' + esc(t("noAttacks")) + '</span><span class="sub">' + esc(t("noAttacksSub")) + "</span></div>";
+
+  const total = num(d.stats.episodes_total) != null ? num(d.stats.episodes_total) : d.episodes.length;
+  const er = d.episodes.filter(e => e.went_to_er).length;
+  const breath = d.episodes.filter(e => e.breathing_difficulty === true).length;
+  const first = d.episodes.length ? localDate(d.episodes[d.episodes.length - 1].started_at) : "";
+  const entriesTotal = num(d.stats.entries_total);
+  const fatherMsgs = d.messages.filter(m => m.role === "father").length;
+  const lastFather = toDate(d.stats.last_father_message_at);
+  const hrs = lastFather ? Math.floor((Date.now() - lastFather.getTime()) / HOUR) : null;
+  let note;
+  if (!lastFather) note = '<div class="kpi warn"><span class="k">' + esc(t("kNoteT")) + '</span><span class="v">' + esc(t("kNever")) + '</span><span class="s">' + esc(t("kNeverSub")) + "</span></div>";
+  else if (hrs > STALE_HOURS) note = '<div class="kpi warn"><span class="k">' + esc(t("kNoteT")) + '</span><span class="v">' + esc(t("kStale")) + '</span><span class="s">' + esc(t("kStaleSub", hrs)) + "</span></div>";
+  else if ((entriesTotal || 0) < 60) note = '<div class="kpi warn"><span class="k">' + esc(t("kNoteT")) + '</span><span class="v">' + esc(t("kLow")) + '</span><span class="s">' + esc(t("kLowSub")) + "</span></div>";
+  else note = '<div class="kpi"><span class="k">' + esc(t("kOkT")) + '</span><span class="v" style="font-size:36px">' + esc(fmtTime(d.stats.last_father_message_at)) + '</span><span class="s">' + esc(fmtDay(d.stats.last_father_message_at)) + "</span></div>";
+
+  const kpis = '<div class="kpis">' +
+    '<div class="kpi"><span class="k">' + esc(t("kAttacks")) + '</span><span class="v num">' + total + '</span><span class="s">' + esc(first ? t("kSince", ymdToDot(first)) : "") + "</span></div>" +
+    '<div class="kpi"><span class="k">' + esc(t("kEr")) + '</span><span class="v num">' + er + " <small>" + esc(t("kOf", d.episodes.length)) + '</small></span><span class="s">' + esc(t("kBreath", breath)) + "</span></div>" +
+    '<div class="kpi"><span class="k">' + esc(t("kEntries")) + '</span><span class="v num">' + (entriesTotal != null ? entriesTotal : d.entries.length) + '</span><span class="s">' + esc(t("kMsgs", fatherMsgs)) + "</span></div>" + note + "</div>";
+  return '<div class="top">' + hero + kpis + "</div>" + renderTimeline(d);
+}
+function renderTimeline(d) {
+  if (!d.episodes.length) return "";
+  const eps = d.episodes.slice().reverse();
+  const firstMs = ymdMs(localDate(eps[0].started_at));
+  const f = new Date(firstMs);
+  const start = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1);
+  const today = ymdMs(str(d.today).slice(0, 10)) || Date.now();
+  const e2 = new Date(today);
+  const end = Math.max(Date.UTC(e2.getUTCFullYear(), e2.getUTCMonth() + 1, 1), start + 40 * DAY);
+  const span = end - start;
+  const pos = ms => (((ms - start) / span) * 100).toFixed(2) + "%";
+  const mf = new Intl.DateTimeFormat(state.lang === "ru" ? "ru-RU" : "he-IL", { month: "short", timeZone: "UTC" });
+  let months = "";
+  for (let ms = start; ms < end; ) { const dt = new Date(ms); months += '<div class="tl-m" style="inset-inline-start:' + pos(ms) + '">' + esc(mf.format(dt)) + "</div>"; ms = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1); }
+  const pts = eps.map((e, i) => {
+    const ms = ymdMs(localDate(e.started_at)), ld = localDate(e.started_at);
+    return '<div class="tl-pt" style="inset-inline-start:' + pos(ms) + '"><div class="l" style="top:' + (i % 2 === 0 ? 36 : 112) + 'px">' + esc(ld.slice(8, 10) + "." + ld.slice(5, 7)) + '</div><span class="d dot' + (e.went_to_er ? " er" : "") + '"></span></div>';
+  }).join("");
+  const rows = eps.slice().reverse().map(e => '<div class="tl-row"><span class="dot' + (e.went_to_er ? " er" : "") + '"></span><b class="num">' + esc(fmtDay(e.started_at)) + '</b><span class="muted num">' + esc(fmtTime(e.started_at)) + '</span><span class="chip ' + (e.went_to_er ? "att" : "ok") + '">' + esc(e.went_to_er ? t("er") : t("noEr")) + "</span></div>").join("");
+  return '<section class="card" aria-labelledby="h-tl"><div class="tl-head"><h2 class="h2" id="h-tl">' + esc(t("tlTitle")) + '</h2><div class="legend"><span><i class="dot"></i>' + esc(t("lgAttack")) + '</span><span><i class="dot er"></i>' + esc(t("lgEr")) + "</span></div></div>" +
+    '<div class="tl-narrow">' + rows + '</div><div class="tl-wide"><div class="tl"><div class="tl-line"></div>' + months + pts + "</div></div></section>";
+}
+
+/* ===== Attacks ===== */
+function before48(d, ep) {
+  const st = (toDate(ep.started_at) || 0).valueOf();
+  const items = d.entries.filter(e => { const o = toDate(e.occurred_at); return o && o.getTime() <= st && o.getTime() >= st - 48 * HOUR; }).sort((a, b) => toDate(b.occurred_at) - toDate(a.occurred_at));
+  return items.map(e => {
+    const min = Math.round((st - toDate(e.occurred_at)) / 60000);
+    const rel = e.time_certainty === "unknown" ? "" : min <= 0 ? t("atAttack") : min < 60 ? t("relMin", min) : t("relH", Math.round(min / 60));
+    return '<div><span class="t">' + esc(rel) + '</span><span dir="auto">' + esc(pick(e, "item") || str(e.item_key)) + "</span></div>";
+  });
+}
+function renderAttacks(d) {
+  const cards = d.episodes.map(ep => {
+    const locs = epChips(ep);
+    const sev = num(ep.severity);
+    const rel = before48(d, ep);
+    const tr = pick(ep, "treatment"), nt = pick(ep, "notes");
+    return '<article class="acard' + (ep.went_to_er ? "" : " mild") + '"><div class="row"><span class="d num">' + esc(fmtDay(ep.started_at)) + '</span><span class="tm num">' + esc(fmtTime(ep.started_at)) + "</span></div>" +
+      (locs.length ? '<div class="chips">' + locs.map(l => '<span class="tag">' + esc(l) + "</span>").join("") + "</div>" : "") +
+      '<div class="chips"><span class="chip ' + (ep.went_to_er ? "att" : "ok") + '">' + esc(ep.went_to_er ? t("er") : t("noEr")) + "</span>" +
+      (ep.breathing_difficulty === true ? '<span class="chip dark">' + esc(t("breath")) + "</span>" : "") +
+      (ep.urticaria === true ? '<span class="chip warn">' + esc(t("urt")) + "</span>" : "") + (ep.itching === true ? '<span class="chip warn">' + esc(t("itch")) + "</span>" : "") +
+      (sev != null ? '<span class="chip pri">' + esc(t("sev", sev)) + "</span>" : "") + "</div>" +
+      (tr ? '<p class="txt"><b>' + esc(t("treat")) + ":</b> " + esc(tr) + "</p>" : "") + (nt ? '<p class="txt"><b>' + esc(t("notes")) + ":</b> " + esc(nt) + "</p>" : "") +
+      '<details><summary>' + esc(t("before", rel.length)) + "</summary>" + (rel.length ? '<div class="rel">' + rel.join("") + "</div>" : '<p class="lede">' + esc(t("beforeNone")) + "</p>") + "</details></article>";
+  }).join("");
+  return '<section class="sec" aria-labelledby="h-att"><h2 class="h2" id="h-att">' + esc(t("attTitle")) + "</h2>" + (cards ? '<div class="grid">' + cards + "</div>" : '<div class="empty">' + esc(t("attEmpty")) + "</div>") + "</section>";
+}
+
+/* ===== Daily ===== */
+function dailyList(d) {
+  const today = ymdMs(str(d.today).slice(0, 10));
+  const base = Number.isFinite(today) ? today : ymdMs(localDate(new Date().toISOString()));
+  const out = [];
+  const n = Math.max(ui.dailyDays, 14);
+  for (let i = 0; i < n; i++) {
+    const iso = msToYmd(base - i * DAY);
+    const o = M.byDate.get(iso) || { entries: [], messages: [] };
+    out.push({ iso, i, entries: o.entries, messages: o.messages, has: o.entries.length > 0 || o.messages.length > 0, att: M.epDates.get(iso) || [] });
+  }
+  return out;
+}
+function dayTitle(x) {
+  if (x.i === 0) return t("today");
+  if (x.i === 1) return t("yesterday");
+  const wd = new Date(ymdMs(x.iso)).getUTCDay();
+  return t("dayPre") + T().weekday[wd];
+}
+function renderDaily(d) {
+  const all = dailyList(d);
+  const win = all.slice(0, 14);
+  const reported = win.filter(x => x.has).length;
+  const lastF = d.stats.last_father_message_at;
+  const strip = win.slice().reverse().map(x => '<span class="sq num' + (x.has ? " on" : "") + (x.att.length ? " att" : "") + '" title="' + esc(ymdToDot(x.iso)) + '">' + esc(x.iso.slice(8, 10).replace(/^0/, "")) + "</span>").join("");
+  const cards = all.map(x => {
+    const title = '<div class="dtitle"><h3>' + esc(dayTitle(x)) + '</h3><span class="muted num">' + esc(ymdToDot(x.iso)) + "</span></div>";
+    const attChips = x.att.map(e => '<span class="chip att">' + esc(t("dAttAt", fmtTime(e.started_at))) + "</span>").join("");
+    if (!x.has) return '<article class="dcard none"><div class="dhead">' + title + '<div class="chips">' + attChips + '<span class="chip">' + esc(t("dNoRep")) + '</span></div></div><p class="muted">' + esc(t("dNoneTxt")) + "</p></article>";
+    const present = {};
+    const groups = new Map();
+    for (const e of x.entries) {
+      const cg = categoryGroup(e.category); present[cg] = true;
+      const key = e.time_certainty === "unknown" ? "?" : fmtTime(e.occurred_at);
+      if (!groups.has(key)) groups.set(key, {});
+      const g = groups.get(key); (g[cg] = g[cg] || []).push(e);
+    }
+    const keys = Array.from(groups.keys()).sort((a, b) => (a === "?") - (b === "?") || a.localeCompare(b));
+    const checks = CAT_ORDER.map(c => '<span class="chk' + (present[c] ? " on" : "") + '">' + (present[c] ? "✓ " : "– ") + esc(T().cat[c]) + "</span>").join("");
+    const body = keys.map(k => '<div class="grp"><span class="tm">' + esc(k === "?" ? "?" : k) + '</span><div class="body">' + CAT_ORDER.filter(c => groups.get(k)[c]).map(c =>
+      '<div class="cg"><span class="cn">' + esc(T().cat[c]) + "</span>" + groups.get(k)[c].map(e => '<span class="tag" dir="auto">' + esc(pick(e, "item") || str(e.item_key)) + "</span>").join("") + "</div>").join("") + "</div></div>").join("");
+    const said = x.messages.map(m => (state.lang === "ru" ? str(m.text) || str(m.summary_he) : str(m.summary_he) || str(m.text))).filter(Boolean);
+    return '<article class="dcard"><div class="dhead">' + title + '<div class="chips">' + attChips + '<span class="chip ok">' + esc(t("dReported")) + "</span></div></div>" +
+      '<div class="checks"><span class="lab">' + esc(t("dWhat")) + "</span>" + checks + "</div>" + (body ? "<div>" + body + "</div>" : "") +
+      (said.length ? '<div class="said"><span class="lab">' + esc(t("dSaid")) + "</span>" + said.map(s => '<p dir="auto">“' + esc(s) + "”</p>").join("") + "</div>" : "") + "</article>";
+  }).join("");
+  return '<section class="sec" aria-labelledby="h-daily"><div class="sechead"><h2 class="h2" id="h-daily">' + esc(t("dTitle")) + '</h2><p class="lede">' + esc(t("dLede")) + "</p></div>" +
+    '<div class="dstats"><div class="card" style="flex:1 1 200px"><span class="muted">' + esc(t("dWith")) + '</span><span class="v num" style="font-size:44px;font-weight:800;color:var(--pri);line-height:1.1">' + reported + ' <small style="font-size:20px;font-weight:500;color:var(--muted)">' + esc(t("dOf", 14)) + "</small></span></div>" +
+    '<div class="card" style="flex:1 1 200px"><span class="muted">' + esc(t("dLast")) + '</span><span class="num" style="font-size:44px;font-weight:800;color:var(--pri);line-height:1.1">' + esc(fmtTime(lastF) || "—") + '</span><span class="muted">' + esc(lastF ? fmtDay(lastF) : "") + "</span></div>" +
+    '<div class="card" style="flex:2 1 320px;gap:12px"><span class="muted">' + esc(t("dStrip")) + '</span><div class="strip">' + strip + '</div><div class="legend"><span><i class="sq on" style="width:14px;height:14px;border-radius:4px;display:inline-block"></i>' + esc(t("dYes")) + '</span><span><i class="sq" style="width:14px;height:14px;border-radius:4px;display:inline-block"></i>' + esc(t("dNo")) + '</span><span><i class="sq on att" style="width:14px;height:14px;border-radius:4px;display:inline-block"></i>' + esc(t("dAtt")) + "</span></div></div></div>" +
+    '<div style="display:flex;flex-direction:column;gap:14px">' + cards + "</div>" +
+    '<div><button type="button" class="btn" data-action="more-days">' + esc(t("dMore", 14)) + "</button></div></section>";
+}
+
+/* ===== Meds ===== */
+function renderMeds(d) {
+  const meds = d.baseline_medications;
+  if (!meds.length) return '<section class="sec"><h2 class="h2">' + esc(t("mTitle")) + '</h2><div class="empty">' + esc(t("mEmpty")) + "</div></section>";
+  const card = m => {
+    const stopped = !!str(m.stopped_on);
+    const note = pick(m, "notes");
+    return '<article class="mcard' + (stopped ? " stopped" : "") + '"><div><div class="nm" dir="auto">' + esc(str(m.name) || "—") + "</div>" + (str(m.drug_class) ? '<div class="cl" dir="auto">' + esc(str(m.drug_class)) + "</div>" : "") + "</div>" +
+      (!stopped ? (str(m.dose) ? '<div class="ln"><b>' + esc(t("mDose")) + ":</b> <span dir=\"auto\">" + esc(str(m.dose)) + "</span></div>" : "") + (str(m.schedule) ? '<div class="ln"><b>' + esc(t("mWhen")) + ":</b> <span dir=\"auto\">" + esc(str(m.schedule)) + "</span></div>" : "") : "") +
+      (stopped ? '<div class="ln"><span class="chip warn">' + esc(t("mUntil", ymdToDot(m.stopped_on))) + "</span></div>" : "") +
+      (note ? "<details><summary>" + esc(t("mDetails")) + '</summary><p class="note" dir="auto">' + esc(note) + "</p></details>" : "") + "</article>";
+  };
+  const active = meds.filter(m => !str(m.stopped_on)), stopped = meds.filter(m => str(m.stopped_on));
+  return '<section class="sec" aria-labelledby="h-meds"><div class="sechead"><h2 class="h2" id="h-meds">' + esc(t("mTitle")) + '</h2><p class="lede">' + esc(t("mLede")) + "</p></div>" +
+    '<div class="banner" role="note">' + esc(t("mWarn")) + "</div>" +
+    '<div class="chips"><span class="chip pri" style="font-size:16px;padding:8px 16px">' + esc(t("mActive", active.length)) + "</span>" + (stopped.length ? '<span class="chip warn" style="font-size:16px;padding:8px 16px">' + esc(t("mStopped", stopped.length)) + "</span>" : "") + "</div>" +
+    '<h3 class="h3">' + esc(t("mActiveT")) + '</h3><div class="grid wide">' + active.map(card).join("") + "</div>" +
+    (stopped.length ? '<h3 class="h3">' + esc(t("mStoppedT")) + '</h3><div class="grid wide">' + stopped.map(card).join("") + "</div>" : "") + "</section>";
+}
+
+/* ===== Medical file ===== */
+function noteCard(n) {
+  const text = state.lang === "ru" ? (str(n.content_ru) || str(n.content_he)) : (str(n.content_he) || str(n.content_ru));
+  const id = "n" + safeId(n.id), long = text.length > 380, open = ui.expanded.has(id);
+  const kind = T().kinds[n.kind] || str(n.kind);
+  return '<article class="fcard' + (n.kind === "allergy" ? " allergy" : "") + '"><div class="fhead"><span class="chip ' + (n.kind === "allergy" ? "dark" : "pri") + '">' + esc(kind) + '</span><span class="muted num">' + esc(n.noted_on ? ymdToDot(n.noted_on) : "") + "</span></div>" +
+    '<p class="note' + (long && !open ? " clamp" : "") + '" id="nb-' + id + '" dir="auto">' + esc(text) + "</p>" +
+    (long ? '<button type="button" class="btn sm" data-action="toggle-note" data-id="' + id + '" aria-expanded="' + open + '" style="align-self:flex-start">' + esc(open ? t("fLess") : t("fMore")) + "</button>" : "") + "</article>";
+}
+function renderFile(d) {
+  const notes = d.medical_notes, labs = d.lab_results;
+  const allergies = notes.filter(n => n.kind === "allergy"), rest = notes.filter(n => n.kind !== "allergy");
+  const shown = ui.labsAll ? labs : labs.slice(0, 30);
+  const labsHtml = !labs.length ? "" :
+    '<details class="card" style="padding:18px 22px"><summary class="h3" style="color:var(--ink)">' + esc(t("fLabs", labs.length)) + '</summary><div class="tbl" style="margin-top:10px"><table><thead><tr>' + [t("cDate"), t("cTest"), t("cValue"), t("cRef"), t("cFlag")].map(h => '<th scope="col">' + esc(h) + "</th>").join("") + "</tr></thead><tbody>" +
+    shown.map(r => { const fl = r.flag === "high" || r.flag === "low"; return "<tr" + (fl ? ' class="flag"' : "") + '><td class="num" style="white-space:nowrap">' + esc(r.taken_on ? ymdToDot(r.taken_on) : "—") + '</td><td dir="auto"><b>' + esc(str(r.test_name)) + '</b></td><td dir="ltr" class="num" style="white-space:nowrap"><b>' + esc(str(r.value)) + "</b> " + esc(str(r.unit)) + '</td><td dir="ltr" class="num">' + esc(str(r.ref_range)) + "</td><td>" + esc(r.flag ? (T().flag[r.flag] || str(r.flag)) : "") + "</td></tr>"; }).join("") +
+    "</tbody></table></div>" + (!ui.labsAll && labs.length > 30 ? '<div style="margin-top:12px"><button type="button" class="btn sm" data-action="all-labs">' + esc(t("fAllLabs")) + "</button></div>" : "") + "</details>";
+  return '<section class="sec" aria-labelledby="h-file"><div class="sechead"><h2 class="h2" id="h-file">' + esc(t("fTitle")) + '</h2><p class="lede">' + esc(t("fLede")) + "</p></div>" +
+    (!notes.length && !labs.length ? '<div class="empty">' + esc(t("fEmpty")) + "</div>" : "") +
+    (allergies.length ? '<div class="grid wide">' + allergies.map(noteCard).join("") + "</div>" : "") +
+    (rest.length ? '<div class="grid wide" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))">' + rest.map(noteCard).join("") + "</div>" : "") + labsHtml + "</section>";
+}
+
+/* ===== Reports ===== */
+function renderReports(d) {
+  const cards = d.findings.map(f => {
+    const title = pick(f, "title"), body = pick(f, "body");
+    const sus = f.suspects.map(s => {
+      const label = pick(s, "label") || str(s.item_key), ev = pick(s, "evidence");
+      const ee = num(s.episodes_exposed), et = num(s.episodes_total), ce = num(s.control_days_exposed), ct = num(s.control_days_total);
+      return '<div class="sus"><b dir="auto">' + esc(label) + "</b>" + (et != null ? '<span class="muted">' + esc(t("rBefore")) + ": " + ee + "/" + et + (ct != null ? " · " + esc(t("rControl")) + ": " + ce + "/" + ct : "") + (s.confidence ? " · " + esc(t("rConf")) + ": " + esc(T().conf[s.confidence] || s.confidence) : "") + "</span>" : "") + (ev ? '<span dir="auto">' + esc(ev) + "</span>" : "") + "</div>";
+    }).join("");
+    return '<article class="card rep' + (f.urgent ? " urgent" : "") + '"><div class="fhead"><span class="chip pri">' + esc(T().rKind[f.kind] || str(f.kind)) + "</span>" + (f.urgent ? '<span class="chip dark">' + esc(t("urgent")) + "</span>" : "") + '<span class="muted num">' + esc(fmtDay(f.created_at)) + "</span></div>" +
+      (title ? '<h3 class="h3" dir="auto">' + esc(title) + "</h3>" : "") + (body ? '<p class="body" dir="auto">' + esc(body) + "</p>" : "") +
+      (sus ? '<h3 style="font-size:16px;font-weight:800">' + esc(t("rSus")) + "</h3>" + sus : "") + "</article>";
+  }).join("");
+  return '<section class="sec" aria-labelledby="h-rep"><div class="sechead"><h2 class="h2" id="h-rep">' + esc(t("rTitle")) + '</h2><p class="lede">' + esc(t("rLede")) + "</p></div>" +
+    (cards || '<div class="empty">' + esc(t("rEmpty")) + "</div>") + "</section>";
+}
+
+/* ===== Page ===== */
+function renderDash() {
+  const d = state.data, a = ui.analyze;
+  const body = { overview: renderOverview, attacks: renderAttacks, daily: renderDaily, meds: renderMeds, file: renderFile, reports: renderReports }[state.tab](d);
+  const notices =
+    (state.error ? '<div class="banner" role="alert">' + esc(errText() + " " + t("staleData")) + ' <button type="button" class="btn sm" data-action="retry">' + esc(t("retry")) + "</button></div>" : "") +
+    (state.demo ? '<div class="banner info" role="note">' + esc(t("demoNote")) + "</div>" : "") +
+    (a.status === "started" ? '<div class="banner info" role="status">' + esc(t("analyzeStarted") + (a.demo ? " " + t("analyzeDemo") : "")) + "</div>" : "") +
+    (a.status === "error" ? '<div class="banner" role="alert">' + esc(t("analyzeErr")) + "</div>" : "");
+  return '<div class="pg">' + renderHead() + renderTabs(d) + notices + '<main class="' + (state.loading ? "loading" : "") + '" aria-busy="' + state.loading + '">' + body + '</main><footer class="foot">' + esc(t("footer")) + "</footer></div>";
+}
+function render() {
+  const root = document.documentElement;
+  root.lang = state.lang; root.dir = state.lang === "he" ? "rtl" : "ltr";
+  document.title = t("pageTitle");
+  const app = document.getElementById("app");
+  if (state.view === "login") app.innerHTML = renderLogin();
+  else if (!state.data) app.innerHTML = '<div class="pg">' + renderHead() + '<div class="' + (state.error ? "banner" : "empty") + '" role="status">' + esc(state.error ? errText() : t("loading")) + (state.error ? ' <button type="button" class="btn sm" data-action="retry">' + esc(t("retry")) + "</button>" : "") + "</div></div>";
+  else app.innerHTML = renderDash();
+  if (ui.refocus) { const el = app.querySelector('[data-tab="' + ui.refocus + '"]'); if (el) el.focus({ preventScroll: true }); ui.refocus = ""; }
+}
+
+/* ===== Network ===== */
+let loadSeq = 0;
+function toLogin(errKey) {
+  state.key = ""; lsDel(LS.key); state.data = null; M = null; state.error = null; state.loading = false;
+  state.loginError = errKey || ""; state.view = "login"; ui.analyze = { status: "idle" };
+  render();
+  const inp = document.getElementById("login-key"); if (inp) inp.focus();
+}
+async function load() {
+  const seq = ++loadSeq;
+  state.loading = true; state.error = null; render();
+  let raw = null, err = null;
+  try {
+    if (state.demo) raw = makeDemo();
+    else {
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
+      let res;
+      try { res = await fetch(BASE + "/api/overview?days=" + DAYS_FETCH, { headers: { "x-dashboard-key": state.key }, cache: "no-store", signal: ctrl.signal }); } finally { clearTimeout(timer); }
+      if (seq !== loadSeq) return;
+      if (res.status === 401) { toLogin("loginWrong"); return; }
+      let body = null; try { body = await res.json(); } catch (_) { body = null; }
+      if (seq !== loadSeq) return;
+      const msg = body && typeof body.error === "string" ? body.error : "";
+      if (res.status === 503) err = { kind: "server", message: msg };
+      else if (!res.ok) err = { kind: "http", status: res.status, message: msg };
+      else if (!body || typeof body !== "object") err = { kind: "bad" };
+      else raw = body;
+    }
+  } catch (_) { if (seq !== loadSeq) return; err = { kind: "network" }; }
+  if (raw) { try { setData(raw); if (ui.analyze.status === "started") ui.analyze = { status: "idle" }; } catch (e) { err = { kind: "bad" }; console.error(e); } }
+  state.error = err; state.loading = false; render();
+}
+async function analyze() {
+  if (ui.analyze.status === "sending") return;
+  if (state.demo) { ui.analyze = { status: "started", demo: true }; render(); return; }
+  ui.analyze = { status: "sending" }; render();
+  try {
+    const res = await fetch(BASE + "/api/analyze", { method: "POST", headers: { "x-dashboard-key": state.key }, cache: "no-store" });
+    if (res.status === 401) { toLogin("loginWrong"); return; }
+    let body = null; try { body = await res.json(); } catch (_) { body = null; }
+    ui.analyze = res.ok && !(body && body.ok === false) ? { status: "started" } : { status: "error" };
+  } catch (_) { ui.analyze = { status: "error" }; }
+  render();
+}
+
+/* ===== Interaction ===== */
+function bind() {
+  const app = document.getElementById("app");
+  app.addEventListener("click", ev => {
+    const el = ev.target.closest("[data-action]");
+    if (!el || el.disabled) return;
+    const a = el.dataset.action;
+    if (a === "lang") { const l = el.dataset.lang === "ru" ? "ru" : "he"; if (l !== state.lang) { state.lang = l; lsSet(LS.lang, l); render(); } }
+    else if (a === "tab") { const k = el.dataset.tab; if (TABS.includes(k)) { state.tab = k; lsSet(LS.tab, k); ui.refocus = k; render(); window.scrollTo({ top: 0 }); } }
+    else if (a === "refresh" || a === "retry") load();
+    else if (a === "logout") toLogin("");
+    else if (a === "analyze") analyze();
+    else if (a === "more-days") { ui.dailyDays += 14; render(); }
+    else if (a === "all-labs") { ui.labsAll = true; render(); }
+    else if (a === "toggle-note") { const id = el.dataset.id; if (ui.expanded.has(id)) ui.expanded.delete(id); else ui.expanded.add(id); render(); }
+  });
+  app.addEventListener("submit", ev => {
+    if (ev.target.id !== "login-form") return;
+    ev.preventDefault();
+    const v = document.getElementById("login-key").value;
+    if (!v) { state.loginError = "loginEmpty"; render(); document.getElementById("login-key").focus(); return; }
+    if (!/^[\x20-\x7e]+$/.test(v)) { state.loginError = "loginBad"; render(); document.getElementById("login-key").focus(); return; }
+    state.key = v; lsSet(LS.key, v); state.loginError = ""; state.view = "dash"; load();
+  });
+}
+function boot() {
+  state.lang = lsGet(LS.lang) === "ru" ? "ru" : "he";
+  const tb = lsGet(LS.tab); state.tab = TABS.includes(tb) ? tb : "overview";
+  const qt = QS.get("tab"); if (TABS.includes(qt)) state.tab = qt;
+  bind();
+  if (state.demo) { state.view = "dash"; load(); return; }
+  state.key = lsGet(LS.key) || "";
+  if (state.key) { state.view = "dash"; load(); } else { state.view = "login"; render(); }
+}
+
+/* ===== Demo data (?demo=1) ===== */
+function makeDemo() {
+  const now = Date.now(), iso = ms => new Date(ms).toISOString(), ld = ms => new Date(ms + 3 * HOUR).toISOString().slice(0, 10);
+  const today = ld(now);
+  const ep = (daysAgo, h, loc, er, br) => ({ id: "e" + daysAgo, started_at: iso(now - daysAgo * DAY - (now % DAY) + h * HOUR - 3 * HOUR), ended_at: null, severity: null, locations: loc, urticaria: false, itching: false, breathing_difficulty: br, went_to_er: er, treatment_he: er ? "טופל במיון" : "", treatment_ru: er ? "Лечение в приёмном покое" : "", notes_he: "", notes_ru: "", resolved: true });
+  const E = (daysAgo, h, cat, he, ru, cert) => ({ id: "n" + daysAgo + h + he, occurred_at: iso(now - daysAgo * DAY - (now % DAY) + h * HOUR - 3 * HOUR), local_date: ld(now - daysAgo * DAY), time_certainty: cert || "exact", category: cat, item_he: he, item_ru: ru, item_key: he });
+  const M2 = (daysAgo, h, role, text, sum) => ({ id: "m" + daysAgo + h, received_at: iso(now - daysAgo * DAY - (now % DAY) + h * HOUR - 3 * HOUR), local_date: ld(now - daysAgo * DAY), role, kind: "voice", text, summary_he: sum });
+  return {
+    generated_at: iso(now), timezone: "Asia/Jerusalem", today,
+    stats: { entries_total: 11, episodes_total: 4, last_father_message_at: iso(now - 2 * HOUR), last_report_at: iso(now - DAY) },
+    episodes: [ep(0, 3, ["face", "throat"], true, false), ep(19, 20, ["tongue", "throat"], true, false), ep(50, 11, ["tongue"], false, false), ep(80, 9, ["throat"], true, true)],
+    entries: [E(0, 8, "food", "דייסה", "каша"), E(0, 8, "medication", "פרוגרף", "програф"), E(0, 13, "drink", "תה", "чай"), E(0, 19, "other", "הרגשה תקינה", "чувствую себя нормально"), E(1, 9, "food", "ביצים", "яйца"), E(1, 20, "activity", "הליכה", "прогулка"), E(2, 12, "food", "מרק", "суп", "approx"), E(19, 12, "food", "דג", "рыба"), E(19, 18, "drink", "יין", "вино")],
+    messages: [M2(0, 9, "father", "Утром ел кашу и принял лекарства.", "אכל דייסה בבוקר ולקח תרופות."), M2(0, 19, "father", "Вечером чувствую себя нормально.", "בערב מרגיש תקין."), M2(1, 10, "father", "Ел яйца. Вечером гулял.", "אכל ביצים, בערב הלך לטייל.")],
+    findings: [{ id: 1, created_at: iso(now - DAY), kind: "weekly_report", period_start: "", period_end: "", title_he: "דוח שבועי לדוגמה", title_ru: "Пример недельного отчёта", body_he: "זהו דוח לדוגמה. הדוחות האמיתיים נוצרים מהדיווחים של אבא.", body_ru: "Это пример отчёта. Настоящие отчёты создаются по сообщениям папы.", urgent: false, suspects: [{ item_key: "wine", label_he: "יין אדום", label_ru: "красное вино", confidence: "low", episodes_exposed: 1, episodes_total: 4, control_days_exposed: 2, control_days_total: 30, evidence_he: "נרשם לפני התקף אחד.", evidence_ru: "Записано перед одним приступом." }] }],
+    baseline_medications: [{ id: 1, name: "PROGRAF 1MG (tacrolimus)", dose: "2 מ״ג", schedule: "בוקר וערב", drug_class: "immunosuppressant", stopped_on: null, notes_he: "מקור: מכבי Online. ממתין לאימות מול אבא.", notes_ru: "" }, { id: 2, name: "TRITACE (ramipril) 5MG", dose: "5 מ״ג", schedule: "", drug_class: "ACE inhibitor", stopped_on: "2026-06-10", notes_he: "הופסקה בהמלצת רופא בגלל אנגיואדמה.", notes_ru: "" }],
+    lab_results: [{ id: 1, taken_on: "2026-08-10", test_name: "C1 esterase inhibitor", value: "32.7", unit: "mg/dL", ref_range: "21-39", flag: "normal" }],
+    medical_notes: [{ id: 1, noted_on: "2026-09-02", kind: "allergy", content_he: "רגישות ידועה: לידוקאין.", content_ru: "Известная аллергия: лидокаин." }, { id: 2, noted_on: "2026-11-27", kind: "diagnosis", content_he: "דוגמה לרקע רפואי. הנתונים האמיתיים מגיעים מהמערכת.", content_ru: "Пример медицинского фона. Настоящие данные приходят из системы." }]
+  };
+}
+boot();
+</script>
+</body>
+</html>
